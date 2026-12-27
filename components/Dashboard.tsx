@@ -38,10 +38,10 @@ export function Dashboard({
         <DistanceBars data={data.bars} metric="fgPct" subjectLabel={subjectLabel} title={`${subject} FG% by distance vs league`} />
       </Card>
       <Card title="Shooting frequency by side">
-        <SideChart data={data.sides} metric="share" title={`${subject} share of shots left, centre and right of the hoop`} />
+        <SideChart data={data.sides} metric="share" title={`${subject} share of shots from the shooter's right, centre and left`} />
       </Card>
       <Card title="Field goal percentage by side">
-        <SideChart data={data.sides} metric="fgPct" title={`${subject} FG% left, centre and right of the hoop`} />
+        <SideChart data={data.sides} metric="fgPct" title={`${subject} FG% from the shooter's right, centre and left`} />
       </Card>
     </div>
   );

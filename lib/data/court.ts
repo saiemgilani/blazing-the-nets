@@ -2,7 +2,7 @@ import type { Zone } from "./aggregate.ts";
 
 /**
  * NBA half court in the legacy shot frame (`x_legacy`/`y_legacy`): tenths of a foot, hoop centre
- * at the origin, y growing toward half court, x in [-250, 250]. This module is the ONLY place
+ * at the origin, y growing toward half court, x in [-250, 250] (x > 0 is the shooter's right, facing the hoop). This module is the ONLY place
  * that turns that frame into pixels; charts draw with `toSvg`, `toSvgLength` and `courtLines`.
  */
 export const COURT = {
@@ -46,9 +46,14 @@ export function viewport(width: number, top: number = COURT.halfCourtY, pad = 0)
   return { width, height: (top - COURT.baselineY + pad) * scale, scale, top, pad };
 }
 
-/** Legacy frame -> SVG pixels. x keeps its sign (x < 0 is the left of the chart); y is flipped. */
+/**
+ * Legacy frame -> SVG pixels: the court seen from above, turned so the hoop is at the bottom. x > 0 is the shooter's right,
+ * facing the hoop, and that shooter faces down the chart, so their right is the chart's left: both x and y are flipped.
+ * Keeping x's sign would draw a mirror image. Checked on two filmed shots from the right corner (Ray Allen, 2013 Finals
+ * Game 6: x_legacy 168; Kawhi Leonard, 2019 Game 7 against Philadelphia: x_legacy 149).
+ */
 export function toSvg(p: Point, v: Viewport): Point {
-  return { x: (p.x + COURT.halfWidth + v.pad) * v.scale, y: (v.top - p.y) * v.scale };
+  return { x: (COURT.halfWidth - p.x + v.pad) * v.scale, y: (v.top - p.y) * v.scale };
 }
 
 /** A length in tenths of a foot (a hex radius, a mark size) -> pixels. */

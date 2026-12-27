@@ -19,6 +19,7 @@ import {
   motionMs,
   setViewBox,
   SHARE_DOMAIN,
+  SHOOTER_SIDES,
   SHRINK_NOTE,
   tooltip,
   TOKENS,
@@ -349,7 +350,7 @@ export function renderHexShotChart(svg: SVGSVGElement, data: HexShotChartData, {
 
   if (mode === "zones") {
     const legend = root.append("g").attr("transform", `translate(12,${v.height + 12})`);
-    const used = drawDiffLegend(legend, 0, 0, width - 24, theme, [SHRINK_NOTE]);
+    const used = drawDiffLegend(legend, 0, 0, width - 24, theme, [SHRINK_NOTE, SHOOTER_SIDES]);
     setViewBox(svg, width, v.height + 12 + used + 6);
   }
 

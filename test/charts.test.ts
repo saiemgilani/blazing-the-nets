@@ -7,7 +7,7 @@ import { courtViewport } from "../lib/charts/court.ts";
 import { barLayout, DISTANCE_BARS_VIEWBOX } from "../lib/charts/distanceBars.ts";
 import { colourDiff, layoutHexes } from "../lib/charts/hexShotChart.ts";
 import { kernelSmooth, ribbonEnd, RIBBON_MIN_ATTEMPTS, signaturePoints, type ShootingSignatureData } from "../lib/charts/shootingSignature.ts";
-import { sideLayout, SIDE_MIN_ATTEMPTS } from "../lib/charts/sideChart.ts";
+import { sideLayout, sideWords, SIDE_MIN_ATTEMPTS } from "../lib/charts/sideChart.ts";
 import { diffColor, DIFF_DOMAIN, TOKENS, wrapText } from "../lib/charts/theme.ts";
 import { fixtureShots } from "./helpers.ts";
 
@@ -194,6 +194,17 @@ test("side bars mirror around the centre column and shares add to 1", () => {
   assert.ok(rights[0].x > leftEdge);
   const total = rows.flatMap((r) => r.bars).reduce((a, b) => a + (b.value ?? 0), 0);
   assert.ok(Math.abs(total - 1) < 1e-9, `shares sum to ${total}`);
+});
+
+test("the side headings fit beside the centre column down to a 320 px phone, and say whose sides they are", () => {
+  for (const width of [254, 290, 300, 324, 500]) {
+    const { heads, notes } = sideWords(width);
+    const mid = (60 + width - 10) / 2; // the headings start half the centre column and a gap either side of it
+    assert.ok(mid - 32 - heads[0].length * 5.6 >= 0, `${heads[0]} runs off the left of a ${width}px chart`);
+    assert.ok(mid + 32 + heads[1].length * 5.6 <= width, `${heads[1]} runs off the right of a ${width}px chart`);
+    const inHeads = heads.every((h) => h.includes("shooter's"));
+    assert.equal(notes.some((n) => n.includes("shooter's")), !inHeads, `${width}px says whose sides once: in both headings, or in the notes`);
+  }
 });
 
 test("zone areas: one per zone, labels inside the court, corners set vertically", () => {
